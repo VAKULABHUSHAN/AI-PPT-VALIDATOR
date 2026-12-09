@@ -4,9 +4,32 @@ import json
 
 from fastapi import FastAPI, UploadFile, File, HTTPException, Depends
 from pptx import Presentation
+from pptx.enum.shapes import MSO_SHAPE_TYPE
 from sqlalchemy.orm import Session
+from validator import evaluate_presentation as run_validation
 
 from database import SessionLocal, PresentationRecord, EvaluationRecord
+
+def extract_shape_text(shapes):
+    extracted_text = []
+
+    for shape in shapes:
+        if shape.has_text_frame:
+            text = shape.text.strip()
+            if text:
+                extracted_text.append(text)
+
+        if shape.has_table:
+            for row in shape.table.rows:
+                for cell in row.cells:
+                    text = cell.text.strip()
+                    if text:
+                        extracted_text.append(text)
+
+        if shape.shape_type == MSO_SHAPE_TYPE.GROUP:
+            extracted_text.extend(extract_shape_text(shape.shapes))
+
+    return extracted_text
 
 app = FastAPI(
     title="AI PPT Validator",
@@ -40,7 +63,7 @@ def health_check():
     }
 
 
-# Upload PPT and extract slide text
+
 @app.post("/api/ppt/extract")
 async def extract_ppt(
     file: UploadFile = File(...),
@@ -55,40 +78,46 @@ async def extract_ppt(
     content = await file.read(20 * 1024 * 1024 + 1)
 
     if not content:
-        raise HTTPException(status_code=400, detail="File is empty")
+        raise HTTPException(
+            status_code=400,
+            detail="File is empty"
+        )
 
     if len(content) > 20 * 1024 * 1024:
-        raise HTTPException(status_code=413, detail="File exceeds 20 MB")
+        raise HTTPException(
+            status_code=413,
+            detail="File exceeds 20 MB"
+        )
 
     try:
         presentation = Presentation(BytesIO(content))
         slides_data = []
 
-        for slide_number, slide in enumerate(presentation.slides, start=1):
-            slide_text = []
-
-            for shape in slide.shapes:
-                if shape.has_text_frame:
-                    text = shape.text.strip()
-                    if text:
-                        slide_text.append(text)
+        for slide_number, slide in enumerate(
+            presentation.slides, start=1
+        ):
+            slide_text = extract_shape_text(slide.shapes)
 
             if slide.shapes.title and slide.shapes.title.text.strip():
                 title = slide.shapes.title.text.strip()
             else:
                 title = slide_text[0] if slide_text else "Untitled"
 
+            combined_text = "\n".join(slide_text)
+
             slides_data.append({
                 "slide_number": slide_number,
                 "title": title,
-                "text": slide_text
+                "text": combined_text
             })
 
-        # Save presentation in database
         record = PresentationRecord(
             filename=file.filename,
             total_slides=len(presentation.slides),
-            slides_json=json.dumps(slides_data, ensure_ascii=False)
+            slides_json=json.dumps(
+                slides_data,
+                ensure_ascii=False
+            )
         )
 
         db.add(record)
@@ -105,12 +134,17 @@ async def extract_ppt(
 
     except Exception as error:
         db.rollback()
+        
         if isinstance(error, HTTPException):
             raise error
+        
+        print("POWERPOINT EXTRACTION ERROR:", repr(error))
+        
         raise HTTPException(
             status_code=400,
-            detail="Unable to read or save this PowerPoint file"
+            detail=f"Extraction failed: {str(error)}"
         )
+
 
 
 # Get all uploaded presentations
@@ -156,9 +190,9 @@ def get_presentation(
     }
 
 
-# Evaluate a presentation (temporary mock evaluator)
+
 @app.post("/api/ppt/evaluate/{presentation_id}")
-def evaluate_presentation(
+def evaluate_presentation_api(
     presentation_id: int,
     db: Session = Depends(get_db)
 ):
@@ -176,24 +210,15 @@ def evaluate_presentation(
     # Retrieve extracted slide content
     slides = json.loads(record.slides_json)
 
-    # TEMPORARY TEST DATA - NOT REAL AI EVALUATION
-    evaluation_result = {
-        "evaluation_mode": "mock",
-        "overall_score": 75,
-        "summary": "This is temporary test feedback, not an actual AI evaluation.",
-        "slide_feedback": [
-            {
-                "slide_number": slide["slide_number"],
-                "score": 75,
-                "issues": ["Mock issue for testing"],
-                "suggestions": ["Mock suggestion for testing"]
-            }
-            for slide in slides
-        ],
-        "improvements": [
-            "Temporary improvement suggestion for testing"
-        ]
-    }
+    # Run the actual rule-based validation
+    try:
+        evaluation_result = run_validation(slides)
+
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Evaluation failed: {str(e)}"
+        )
 
     # Save evaluation in SQLite
     evaluation_record = EvaluationRecord(
@@ -223,8 +248,9 @@ def evaluate_presentation(
         "filename": record.filename,
         "overall_score": evaluation_record.overall_score,
         "results": evaluation_result,
-        "message": "Mock evaluation saved successfully"
+        "message": "Rule-based evaluation saved successfully"
     }
+
 
 # Get a saved evaluation report
 @app.get("/api/evaluations/{evaluation_id}")
