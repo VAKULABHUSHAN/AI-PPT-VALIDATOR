@@ -1,0 +1,1005 @@
+{
+ "mean_baseline": {
+  "per_target": {
+   "structure": {
+    "mae": 0.7668038408779149,
+    "rmse": 0.9516451651936676,
+    "r2": -0.07628068031367737,
+    "spearman": -0.2771620529009447,
+    "within1": 0.75,
+    "mae_sd_over_repeats": 0.020043400817836038
+   },
+   "clarity": {
+    "mae": 0.8093278463648833,
+    "rmse": 1.0733143466886967,
+    "r2": -0.0397193851232848,
+    "spearman": -0.1873769231468664,
+    "within1": 0.6481481481481483,
+    "mae_sd_over_repeats": 0.01026517801584072
+   },
+   "visuals": {
+    "mae": 1.3724279835390947,
+    "rmse": 1.6639876545773555,
+    "r2": -0.03840877914952001,
+    "spearman": -0.20659795570332873,
+    "within1": 0.4444444444444444,
+    "mae_sd_over_repeats": 0.003360068234270553
+   },
+   "text_density": {
+    "mae": 1.4979423868312756,
+    "rmse": 1.71345308925714,
+    "r2": -0.03329612534065415,
+    "spearman": -0.17427445382773984,
+    "within1": 0.3333333333333333,
+    "mae_sd_over_repeats": 0.02036933114529142
+   },
+   "consistency": {
+    "mae": 1.199588477366255,
+    "rmse": 1.468503669239378,
+    "r2": -0.038633579696381704,
+    "spearman": -0.20941384711737573,
+    "within1": 0.3888888888888889,
+    "mae_sd_over_repeats": 0.010219248577332871
+   },
+   "relevance": {
+    "mae": 0.5953360768175582,
+    "rmse": 0.7017695025763694,
+    "r2": -0.05890301578527124,
+    "spearman": -0.26364178045857584,
+    "within1": 0.8888888888888888,
+    "mae_sd_over_repeats": 0.012721013025371453
+   },
+   "overall_derived": {
+    "mae": 0.7540009144947416,
+    "rmse": 0.9522739517911066,
+    "r2": -0.022889827260777595,
+    "spearman": -0.1165042760974629,
+    "within1": 0.6666666666666666
+   }
+  },
+  "mean_mae": 1.0402377686328304,
+  "mean_r2": -0.04754026090146488,
+  "seconds": 0.05970501899719238,
+  "params_chosen": []
+ },
+ "ridge": {
+  "per_target": {
+   "structure": {
+    "mae": 0.7164407000733027,
+    "rmse": 0.9208748574499707,
+    "r2": -0.011424186814147919,
+    "spearman": 0.13876525989612745,
+    "within1": 0.75,
+    "mae_sd_over_repeats": 0.03860407449158253
+   },
+   "clarity": {
+    "mae": 0.8784488658065062,
+    "rmse": 1.0979989744519787,
+    "r2": -0.08817367418717208,
+    "spearman": 0.12574482508968177,
+    "within1": 0.6388888888888888,
+    "mae_sd_over_repeats": 0.03162920639947901
+   },
+   "visuals": {
+    "mae": 1.2611577572071366,
+    "rmse": 1.5434326908790326,
+    "r2": 0.10092908375755712,
+    "spearman": 0.27782069677442733,
+    "within1": 0.48148148148148145,
+    "mae_sd_over_repeats": 0.07645426364513519
+   },
+   "text_density": {
+    "mae": 1.3145959907074487,
+    "rmse": 1.5582397196887454,
+    "r2": 0.14556028975253302,
+    "spearman": 0.49274093763401394,
+    "within1": 0.4444444444444445,
+    "mae_sd_over_repeats": 0.03141086254794443
+   },
+   "consistency": {
+    "mae": 1.2495308230769189,
+    "rmse": 1.5010302765611059,
+    "r2": -0.08868610291150691,
+    "spearman": 0.07959799915750922,
+    "within1": 0.4444444444444445,
+    "mae_sd_over_repeats": 0.030759655015727996
+   },
+   "relevance": {
+    "mae": 0.49462123058371277,
+    "rmse": 0.6320333393057154,
+    "r2": 0.1391958900785162,
+    "spearman": 0.4122292895639106,
+    "within1": 0.8796296296296297,
+    "mae_sd_over_repeats": 0.03077591447537945
+   },
+   "overall_derived": {
+    "mae": 0.7266134851542246,
+    "rmse": 0.9081811209111589,
+    "r2": 0.06929720104746173,
+    "spearman": 0.34786165714521244,
+    "within1": 0.7222222222222222
+   }
+  },
+  "mean_mae": 0.9857992279091711,
+  "mean_r2": 0.03290021661262991,
+  "seconds": 0.8239083290100098,
+  "params_chosen": [
+   "{\"m__alpha\": 10}",
+   "{\"m__alpha\": 100}",
+   "{\"m__alpha\": 100}",
+   "{\"m__alpha\": 100}",
+   "{\"m__alpha\": 300}",
+   "{\"m__alpha\": 300}",
+   "{\"m__alpha\": 1000}",
+   "{\"m__alpha\": 100}",
+   "{\"m__alpha\": 30}",
+   "{\"m__alpha\": 30}",
+   "{\"m__alpha\": 30}",
+   "{\"m__alpha\": 30}"
+  ]
+ },
+ "elasticnet": {
+  "per_target": {
+   "structure": {
+    "mae": 0.7457683360605208,
+    "rmse": 0.9441159740912242,
+    "r2": -0.06099471144164722,
+    "spearman": 0.12768813995117942,
+    "within1": 0.7407407407407408,
+    "mae_sd_over_repeats": 0.035104340543472425
+   },
+   "clarity": {
+    "mae": 0.9373319815876155,
+    "rmse": 1.1596453382900156,
+    "r2": -0.21651395750715752,
+    "spearman": -0.0497516028043577,
+    "within1": 0.5740740740740741,
+    "mae_sd_over_repeats": 0.06478704884419578
+   },
+   "visuals": {
+    "mae": 1.2290419664575125,
+    "rmse": 1.5834023016992222,
+    "r2": 0.05650586495476195,
+    "spearman": 0.30652767203786535,
+    "within1": 0.5,
+    "mae_sd_over_repeats": 0.05783293294978491
+   },
+   "text_density": {
+    "mae": 1.3211144494114315,
+    "rmse": 1.601522045095267,
+    "r2": 0.09728128541063397,
+    "spearman": 0.4407541083138029,
+    "within1": 0.40740740740740744,
+    "mae_sd_over_repeats": 0.011463593969728477
+   },
+   "consistency": {
+    "mae": 1.3017507238952668,
+    "rmse": 1.5575908078960563,
+    "r2": -0.17019325991743886,
+    "spearman": 0.08369010193343424,
+    "within1": 0.4259259259259259,
+    "mae_sd_over_repeats": 0.016108095478569763
+   },
+   "relevance": {
+    "mae": 0.5435297544391018,
+    "rmse": 0.7055495605222558,
+    "r2": -0.07063028476822601,
+    "spearman": 0.09464123905242323,
+    "within1": 0.8611111111111112,
+    "mae_sd_over_repeats": 0.013286483822399074
+   },
+   "overall_derived": {
+    "mae": 0.7324526536591028,
+    "rmse": 0.9093631933853995,
+    "r2": 0.06692247130166373,
+    "spearman": 0.3073595760546847,
+    "within1": 0.7314814814814815
+   }
+  },
+  "mean_mae": 1.0130895353085747,
+  "mean_r2": -0.06075751054484562,
+  "seconds": 1.2942256927490234,
+  "params_chosen": [
+   "{\"m__alpha\": 0.3, \"m__l1_ratio\": 0.3}",
+   "{\"m__alpha\": 0.3, \"m__l1_ratio\": 0.7}",
+   "{\"m__alpha\": 0.3, \"m__l1_ratio\": 0.7}",
+   "{\"m__alpha\": 0.3, \"m__l1_ratio\": 0.7}",
+   "{\"m__alpha\": 0.3, \"m__l1_ratio\": 0.7}",
+   "{\"m__alpha\": 0.3, \"m__l1_ratio\": 0.7}",
+   "{\"m__alpha\": 0.3, \"m__l1_ratio\": 0.7}",
+   "{\"m__alpha\": 0.3, \"m__l1_ratio\": 0.7}",
+   "{\"m__alpha\": 0.3, \"m__l1_ratio\": 0.3}",
+   "{\"m__alpha\": 0.3, \"m__l1_ratio\": 0.3}",
+   "{\"m__alpha\": 0.3, \"m__l1_ratio\": 0.3}",
+   "{\"m__alpha\": 0.3, \"m__l1_ratio\": 0.7}"
+  ]
+ },
+ "pls": {
+  "per_target": {
+   "structure": {
+    "mae": 0.8136035790477957,
+    "rmse": 1.0155272823863908,
+    "r2": -0.23001940232930962,
+    "spearman": 0.054180557387632944,
+    "within1": 0.7037037037037037,
+    "mae_sd_over_repeats": 0.02975082320757881
+   },
+   "clarity": {
+    "mae": 0.9242747829343677,
+    "rmse": 1.0939647049565047,
+    "r2": -0.08133205421002372,
+    "spearman": 0.17070486938812923,
+    "within1": 0.5648148148148148,
+    "mae_sd_over_repeats": 0.06411089578897759
+   },
+   "visuals": {
+    "mae": 1.208393490703896,
+    "rmse": 1.5254635316405605,
+    "r2": 0.12424356878516711,
+    "spearman": 0.26878977902437917,
+    "within1": 0.5092592592592593,
+    "mae_sd_over_repeats": 0.09536066108926937
+   },
+   "text_density": {
+    "mae": 1.296067617073585,
+    "rmse": 1.5304120843767037,
+    "r2": 0.1751490951039911,
+    "spearman": 0.4401871378598073,
+    "within1": 0.3796296296296296,
+    "mae_sd_over_repeats": 0.061008675190335246
+   },
+   "consistency": {
+    "mae": 1.3635407151911434,
+    "rmse": 1.6362761869684321,
+    "r2": -0.28967553762705184,
+    "spearman": 0.01029625859748876,
+    "within1": 0.4351851851851852,
+    "mae_sd_over_repeats": 0.028071027827792194
+   },
+   "relevance": {
+    "mae": 0.5725236036563562,
+    "rmse": 0.7330505387384164,
+    "r2": -0.1560103399155585,
+    "spearman": 0.1702271950741572,
+    "within1": 0.8055555555555557,
+    "mae_sd_over_repeats": 0.015187612852098475
+   },
+   "overall_derived": {
+    "mae": 0.7911423845799268,
+    "rmse": 0.9654016038418533,
+    "r2": -0.053217133733999576,
+    "spearman": 0.2715059803603069,
+    "within1": 0.6944444444444443
+   }
+  },
+  "mean_mae": 1.0297339647678572,
+  "mean_r2": -0.07627411169879757,
+  "seconds": 0.4620552062988281,
+  "params_chosen": [
+   "{\"m__n_components\": 3}",
+   "{\"m__n_components\": 3}",
+   "{\"m__n_components\": 2}",
+   "{\"m__n_components\": 2}",
+   "{\"m__n_components\": 3}",
+   "{\"m__n_components\": 3}",
+   "{\"m__n_components\": 1}",
+   "{\"m__n_components\": 2}",
+   "{\"m__n_components\": 3}",
+   "{\"m__n_components\": 2}",
+   "{\"m__n_components\": 3}",
+   "{\"m__n_components\": 3}"
+  ]
+ },
+ "svr_rbf": {
+  "per_target": {
+   "structure": {
+    "mae": 0.7282385802892154,
+    "rmse": 0.9360418409548171,
+    "r2": -0.04109096712759815,
+    "spearman": 0.02275676105844976,
+    "within1": 0.7685185185185185,
+    "mae_sd_over_repeats": 0.01425500453234492
+   },
+   "clarity": {
+    "mae": 0.8578460944301876,
+    "rmse": 1.0947971716107376,
+    "r2": -0.08238801487704965,
+    "spearman": 0.0007164947298557364,
+    "within1": 0.6296296296296297,
+    "mae_sd_over_repeats": 0.028693001964921205
+   },
+   "visuals": {
+    "mae": 1.3373238013919115,
+    "rmse": 1.6381176391436834,
+    "r2": -0.006309794802007107,
+    "spearman": 0.07442872309943044,
+    "within1": 0.46296296296296297,
+    "mae_sd_over_repeats": 0.024255837952283626
+   },
+   "text_density": {
+    "mae": 1.3312245854333449,
+    "rmse": 1.5581221097578801,
+    "r2": 0.1437359981272345,
+    "spearman": 0.38854921343436283,
+    "within1": 0.4444444444444444,
+    "mae_sd_over_repeats": 0.1015321237438323
+   },
+   "consistency": {
+    "mae": 1.2221339176857102,
+    "rmse": 1.497836192738193,
+    "r2": -0.08055913339910996,
+    "spearman": -0.001276032048406724,
+    "within1": 0.425925925925926,
+    "mae_sd_over_repeats": 0.012534501556351541
+   },
+   "relevance": {
+    "mae": 0.5157046409363107,
+    "rmse": 0.6767811537029118,
+    "r2": 0.014535251865820165,
+    "spearman": 0.2916516930530493,
+    "within1": 0.8888888888888888,
+    "mae_sd_over_repeats": 0.0065875990175484
+   },
+   "overall_derived": {
+    "mae": 0.7428616198792549,
+    "rmse": 0.9541789939660724,
+    "r2": -0.027413979522204257,
+    "spearman": 0.12619777019917877,
+    "within1": 0.7037037037037036
+   }
+  },
+  "mean_mae": 0.99874527002778,
+  "mean_r2": -0.008679443368785032,
+  "seconds": 0.7455136775970459,
+  "params_chosen": [
+   "{\"m__estimator__C\": 3}",
+   "{\"m__estimator__C\": 3}",
+   "{\"m__estimator__C\": 0.3}",
+   "{\"m__estimator__C\": 0.3}",
+   "{\"m__estimator__C\": 1}",
+   "{\"m__estimator__C\": 0.3}",
+   "{\"m__estimator__C\": 0.3}",
+   "{\"m__estimator__C\": 3}",
+   "{\"m__estimator__C\": 3}",
+   "{\"m__estimator__C\": 3}",
+   "{\"m__estimator__C\": 3}",
+   "{\"m__estimator__C\": 3}"
+  ]
+ },
+ "random_forest": {
+  "per_target": {
+   "structure": {
+    "mae": 0.7605371957432142,
+    "rmse": 0.939134625988232,
+    "r2": -0.047756948608089246,
+    "spearman": -0.03705820032794934,
+    "within1": 0.7592592592592592,
+    "mae_sd_over_repeats": 0.0044779251931297325
+   },
+   "clarity": {
+    "mae": 0.8464382012877382,
+    "rmse": 1.0656918419965962,
+    "r2": -0.025000058915296403,
+    "spearman": 0.13074893372637633,
+    "within1": 0.5925925925925926,
+    "mae_sd_over_repeats": 0.02820305044324609
+   },
+   "visuals": {
+    "mae": 1.2882253275702353,
+    "rmse": 1.5663975045345506,
+    "r2": 0.07931779662004275,
+    "spearman": 0.26054780287925405,
+    "within1": 0.4351851851851852,
+    "mae_sd_over_repeats": 0.021774113115637043
+   },
+   "text_density": {
+    "mae": 1.3452122974761866,
+    "rmse": 1.5694520371013116,
+    "r2": 0.13323605773561856,
+    "spearman": 0.4028619345206512,
+    "within1": 0.40740740740740744,
+    "mae_sd_over_repeats": 0.001671040286425117
+   },
+   "consistency": {
+    "mae": 1.2970202809878737,
+    "rmse": 1.5273555582469305,
+    "r2": -0.12374171702760606,
+    "spearman": -0.09075836897732165,
+    "within1": 0.39814814814814814,
+    "mae_sd_over_repeats": 0.016630499272685093
+   },
+   "relevance": {
+    "mae": 0.558341948517874,
+    "rmse": 0.680325600755809,
+    "r2": 0.004942901934178716,
+    "spearman": 0.15343336235766503,
+    "within1": 0.8888888888888888,
+    "mae_sd_over_repeats": 0.013155748734642665
+   },
+   "overall_derived": {
+    "mae": 0.7655741934534372,
+    "rmse": 0.9508634976853312,
+    "r2": -0.01996597318361108,
+    "spearman": 0.09731690259902566,
+    "within1": 0.6851851851851851
+   }
+  },
+  "mean_mae": 1.0159625419305203,
+  "mean_r2": 0.0034996719564747212,
+  "seconds": 28.88452672958374,
+  "params_chosen": [
+   "{\"m__max_features\": 0.3, \"m__min_samples_leaf\": 1}",
+   "{\"m__max_features\": 0.3, \"m__min_samples_leaf\": 1}",
+   "{\"m__max_features\": 0.6, \"m__min_samples_leaf\": 3}",
+   "{\"m__max_features\": 0.6, \"m__min_samples_leaf\": 3}",
+   "{\"m__max_features\": 0.6, \"m__min_samples_leaf\": 3}",
+   "{\"m__max_features\": 0.6, \"m__min_samples_leaf\": 1}",
+   "{\"m__max_features\": 0.6, \"m__min_samples_leaf\": 1}",
+   "{\"m__max_features\": 0.3, \"m__min_samples_leaf\": 1}",
+   "{\"m__max_features\": 0.3, \"m__min_samples_leaf\": 1}",
+   "{\"m__max_features\": 0.3, \"m__min_samples_leaf\": 1}",
+   "{\"m__max_features\": 0.3, \"m__min_samples_leaf\": 1}",
+   "{\"m__max_features\": 0.6, \"m__min_samples_leaf\": 3}"
+  ]
+ },
+ "extra_trees": {
+  "per_target": {
+   "structure": {
+    "mae": 0.7649828777189883,
+    "rmse": 0.9566264413824319,
+    "r2": -0.08782585493832833,
+    "spearman": 0.023591021137985602,
+    "within1": 0.7129629629629629,
+    "mae_sd_over_repeats": 0.02133076720234417
+   },
+   "clarity": {
+    "mae": 0.8792762345679007,
+    "rmse": 1.0779432058308442,
+    "r2": -0.04919763874255837,
+    "spearman": 0.130116369915654,
+    "within1": 0.6111111111111112,
+    "mae_sd_over_repeats": 0.04387539546689454
+   },
+   "visuals": {
+    "mae": 1.263483245149912,
+    "rmse": 1.535667869394327,
+    "r2": 0.11403055137865288,
+    "spearman": 0.31134463661524786,
+    "within1": 0.4537037037037037,
+    "mae_sd_over_repeats": 0.04079010068259607
+   },
+   "text_density": {
+    "mae": 1.3150665049970605,
+    "rmse": 1.5274155745429512,
+    "r2": 0.17896895462430903,
+    "spearman": 0.46998486292411185,
+    "within1": 0.425925925925926,
+    "mae_sd_over_repeats": 0.02203914944329798
+   },
+   "consistency": {
+    "mae": 1.326308201058201,
+    "rmse": 1.5460988608770119,
+    "r2": -0.15160570548282112,
+    "spearman": -0.11303883904678895,
+    "within1": 0.3611111111111111,
+    "mae_sd_over_repeats": 0.018188905415132104
+   },
+   "relevance": {
+    "mae": 0.5554674456202237,
+    "rmse": 0.6857023828316297,
+    "r2": -0.011431676025266698,
+    "spearman": 0.20315585823120766,
+    "within1": 0.8796296296296297,
+    "mae_sd_over_repeats": 0.016400089678391485
+   },
+   "overall_derived": {
+    "mae": 0.7754846413874191,
+    "rmse": 0.9583128543527999,
+    "r2": -0.036301446100739154,
+    "spearman": 0.12430394281556219,
+    "within1": 0.6666666666666666
+   }
+  },
+  "mean_mae": 1.0174307515187144,
+  "mean_r2": -0.0011768948643354376,
+  "seconds": 19.058670043945312,
+  "params_chosen": [
+   "{\"m__max_features\": 0.6, \"m__min_samples_leaf\": 3}",
+   "{\"m__max_features\": 0.3, \"m__min_samples_leaf\": 1}",
+   "{\"m__max_features\": 0.3, \"m__min_samples_leaf\": 3}",
+   "{\"m__max_features\": 0.3, \"m__min_samples_leaf\": 1}",
+   "{\"m__max_features\": 0.3, \"m__min_samples_leaf\": 3}",
+   "{\"m__max_features\": 0.3, \"m__min_samples_leaf\": 3}",
+   "{\"m__max_features\": 0.6, \"m__min_samples_leaf\": 1}",
+   "{\"m__max_features\": 0.3, \"m__min_samples_leaf\": 3}",
+   "{\"m__max_features\": 0.6, \"m__min_samples_leaf\": 1}",
+   "{\"m__max_features\": 0.6, \"m__min_samples_leaf\": 1}",
+   "{\"m__max_features\": 0.3, \"m__min_samples_leaf\": 3}",
+   "{\"m__max_features\": 0.3, \"m__min_samples_leaf\": 3}"
+  ]
+ },
+ "grad_boosting": {
+  "per_target": {
+   "structure": {
+    "mae": 0.7224690322591106,
+    "rmse": 0.9360514356735706,
+    "r2": -0.04324700440852817,
+    "spearman": 0.16620314695641722,
+    "within1": 0.7407407407407408,
+    "mae_sd_over_repeats": 0.03403153441582598
+   },
+   "clarity": {
+    "mae": 0.8866800540970367,
+    "rmse": 1.0956192716226398,
+    "r2": -0.08341444733297972,
+    "spearman": 0.08132215183862611,
+    "within1": 0.6203703703703703,
+    "mae_sd_over_repeats": 0.03941342722574052
+   },
+   "visuals": {
+    "mae": 1.230287954146169,
+    "rmse": 1.4823570182832502,
+    "r2": 0.17149495493828262,
+    "spearman": 0.3879368146542412,
+    "within1": 0.46296296296296297,
+    "mae_sd_over_repeats": 0.08355877788825296
+   },
+   "text_density": {
+    "mae": 1.3417885221340653,
+    "rmse": 1.6017836300416686,
+    "r2": 0.09702987883432035,
+    "spearman": 0.35780196958306343,
+    "within1": 0.4351851851851852,
+    "mae_sd_over_repeats": 0.026079555872039018
+   },
+   "consistency": {
+    "mae": 1.4147916446544748,
+    "rmse": 1.6643319437257293,
+    "r2": -0.33434015937833955,
+    "spearman": -0.18823672769255084,
+    "within1": 0.3611111111111111,
+    "mae_sd_over_repeats": 0.026786295108582006
+   },
+   "relevance": {
+    "mae": 0.5340329279029842,
+    "rmse": 0.6848715495882244,
+    "r2": -0.008144613777789633,
+    "spearman": 0.2233755217735892,
+    "within1": 0.8425925925925927,
+    "mae_sd_over_repeats": 0.01447427734767903
+   },
+   "overall_derived": {
+    "mae": 0.7750788771494239,
+    "rmse": 0.9510960374765296,
+    "r2": -0.020330787112415056,
+    "spearman": 0.11121931725602933,
+    "within1": 0.6296296296296297
+   }
+  },
+  "mean_mae": 1.0216750225323068,
+  "mean_r2": -0.03343689852083902,
+  "seconds": 13.97608470916748,
+  "params_chosen": [
+   "{\"m__estimator__n_estimators\": 40}",
+   "{\"m__estimator__n_estimators\": 40}",
+   "{\"m__estimator__n_estimators\": 40}",
+   "{\"m__estimator__n_estimators\": 40}",
+   "{\"m__estimator__n_estimators\": 100}",
+   "{\"m__estimator__n_estimators\": 40}",
+   "{\"m__estimator__n_estimators\": 40}",
+   "{\"m__estimator__n_estimators\": 40}",
+   "{\"m__estimator__n_estimators\": 40}",
+   "{\"m__estimator__n_estimators\": 100}",
+   "{\"m__estimator__n_estimators\": 40}",
+   "{\"m__estimator__n_estimators\": 40}"
+  ]
+ },
+ "ridge_pertarget_all": {
+  "per_target": {
+   "structure": {
+    "mae": 0.7604481935747289,
+    "rmse": 0.9482302795862285,
+    "r2": -0.06926490421936175,
+    "spearman": 0.06692619749165267,
+    "within1": 0.7222222222222222,
+    "mae_sd_over_repeats": 0.02906102237974859
+   },
+   "clarity": {
+    "mae": 0.820540097889666,
+    "rmse": 1.072091753164752,
+    "r2": -0.037370903692353075,
+    "spearman": -0.012404315010627442,
+    "within1": 0.5925925925925926,
+    "mae_sd_over_repeats": 0.020022800153213983
+   },
+   "visuals": {
+    "mae": 1.3396332371529713,
+    "rmse": 1.639570491611231,
+    "r2": -0.018398619727135673,
+    "spearman": 0.24239506772592936,
+    "within1": 0.4444444444444444,
+    "mae_sd_over_repeats": 0.12235794781648937
+   },
+   "text_density": {
+    "mae": 1.3056417653286572,
+    "rmse": 1.5647984310977805,
+    "r2": 0.13780961929430943,
+    "spearman": 0.5541045860010752,
+    "within1": 0.4351851851851852,
+    "mae_sd_over_repeats": 0.01841171086130702
+   },
+   "consistency": {
+    "mae": 1.3009731307247712,
+    "rmse": 1.5806981320718834,
+    "r2": -0.20419783994027227,
+    "spearman": -0.003608090619632814,
+    "within1": 0.425925925925926,
+    "mae_sd_over_repeats": 0.048534924005458904
+   },
+   "relevance": {
+    "mae": 0.5099040770741851,
+    "rmse": 0.6544966684231001,
+    "r2": 0.07344582661920152,
+    "spearman": 0.3979907586326456,
+    "within1": 0.8611111111111112,
+    "mae_sd_over_repeats": 0.04207119318773646
+   },
+   "overall_derived": {
+    "mae": 0.7374176637670616,
+    "rmse": 0.9205261055856763,
+    "r2": 0.04350830794606445,
+    "spearman": 0.31222326910806375,
+    "within1": 0.7222222222222223
+   }
+  },
+  "mean_mae": 1.0061900836241633,
+  "mean_r2": -0.019662803610935305,
+  "seconds": 4.356593608856201,
+  "params_chosen": [
+   "{\"structure\": {\"m__alpha\": 1000}}",
+   "{\"clarity\": {\"m__alpha\": 30}}",
+   "{\"visuals\": {\"m__alpha\": 1000}}",
+   "{\"text_density\": {\"m__alpha\": 10}}",
+   "{\"consistency\": {\"m__alpha\": 1000}}",
+   "{\"relevance\": {\"m__alpha\": 10}}",
+   "{\"structure\": {\"m__alpha\": 1000}}",
+   "{\"clarity\": {\"m__alpha\": 300}}",
+   "{\"visuals\": {\"m__alpha\": 1000}}",
+   "{\"text_density\": {\"m__alpha\": 30}}",
+   "{\"consistency\": {\"m__alpha\": 30}}",
+   "{\"relevance\": {\"m__alpha\": 10}}",
+   "{\"structure\": {\"m__alpha\": 1000}}",
+   "{\"clarity\": {\"m__alpha\": 1000}}",
+   "{\"visuals\": {\"m__alpha\": 30}}",
+   "{\"text_density\": {\"m__alpha\": 30}}",
+   "{\"consistency\": {\"m__alpha\": 1000}}",
+   "{\"relevance\": {\"m__alpha\": 1000}}",
+   "{\"structure\": {\"m__alpha\": 30}}",
+   "{\"clarity\": {\"m__alpha\": 300}}",
+   "{\"visuals\": {\"m__alpha\": 100}}",
+   "{\"text_density\": {\"m__alpha\": 100}}",
+   "{\"consistency\": {\"m__alpha\": 1000}}",
+   "{\"relevance\": {\"m__alpha\": 100}}",
+   "{\"structure\": {\"m__alpha\": 1000}}",
+   "{\"clarity\": {\"m__alpha\": 1000}}",
+   "{\"visuals\": {\"m__alpha\": 300}}",
+   "{\"text_density\": {\"m__alpha\": 100}}",
+   "{\"consistency\": {\"m__alpha\": 10}}",
+   "{\"relevance\": {\"m__alpha\": 100}}",
+   "{\"structure\": {\"m__alpha\": 1000}}",
+   "{\"clarity\": {\"m__alpha\": 1000}}",
+   "{\"visuals\": {\"m__alpha\": 300}}",
+   "{\"text_density\": {\"m__alpha\": 100}}",
+   "{\"consistency\": {\"m__alpha\": 1000}}",
+   "{\"relevance\": {\"m__alpha\": 1000}}",
+   "{\"structure\": {\"m__alpha\": 1000}}",
+   "{\"clarity\": {\"m__alpha\": 1000}}",
+   "{\"visuals\": {\"m__alpha\": 10}}",
+   "{\"text_density\": {\"m__alpha\": 10}}",
+   "{\"consistency\": {\"m__alpha\": 1000}}",
+   "{\"relevance\": {\"m__alpha\": 10}}",
+   "{\"structure\": {\"m__alpha\": 10}}",
+   "{\"clarity\": {\"m__alpha\": 1000}}",
+   "{\"visuals\": {\"m__alpha\": 100}}",
+   "{\"text_density\": {\"m__alpha\": 100}}",
+   "{\"consistency\": {\"m__alpha\": 1000}}",
+   "{\"relevance\": {\"m__alpha\": 100}}",
+   "{\"structure\": {\"m__alpha\": 30}}",
+   "{\"clarity\": {\"m__alpha\": 1000}}",
+   "{\"visuals\": {\"m__alpha\": 10}}",
+   "{\"text_density\": {\"m__alpha\": 100}}",
+   "{\"consistency\": {\"m__alpha\": 30}}",
+   "{\"relevance\": {\"m__alpha\": 10}}",
+   "{\"structure\": {\"m__alpha\": 100}}",
+   "{\"clarity\": {\"m__alpha\": 100}}",
+   "{\"visuals\": {\"m__alpha\": 30}}",
+   "{\"text_density\": {\"m__alpha\": 30}}",
+   "{\"consistency\": {\"m__alpha\": 10}}",
+   "{\"relevance\": {\"m__alpha\": 100}}",
+   "{\"structure\": {\"m__alpha\": 10}}",
+   "{\"clarity\": {\"m__alpha\": 1000}}",
+   "{\"visuals\": {\"m__alpha\": 1000}}",
+   "{\"text_density\": {\"m__alpha\": 30}}",
+   "{\"consistency\": {\"m__alpha\": 1000}}",
+   "{\"relevance\": {\"m__alpha\": 100}}",
+   "{\"structure\": {\"m__alpha\": 10}}",
+   "{\"clarity\": {\"m__alpha\": 100}}",
+   "{\"visuals\": {\"m__alpha\": 10}}",
+   "{\"text_density\": {\"m__alpha\": 100}}",
+   "{\"consistency\": {\"m__alpha\": 1000}}",
+   "{\"relevance\": {\"m__alpha\": 30}}"
+  ]
+ },
+ "ridge_domain": {
+  "per_target": {
+   "structure": {
+    "mae": 0.7734351468605257,
+    "rmse": 1.0265716833847003,
+    "r2": -0.2540754665004437,
+    "spearman": -0.02057841529521731,
+    "within1": 0.75,
+    "mae_sd_over_repeats": 0.03565254875480392
+   },
+   "clarity": {
+    "mae": 0.8307716659150377,
+    "rmse": 1.0793332524130212,
+    "r2": -0.05149082023899313,
+    "spearman": -0.1555689182199268,
+    "within1": 0.5555555555555556,
+    "mae_sd_over_repeats": 0.022163383115871356
+   },
+   "visuals": {
+    "mae": 1.201950018908764,
+    "rmse": 1.623862231024728,
+    "r2": 0.011081585860466888,
+    "spearman": 0.4672954590375143,
+    "within1": 0.5740740740740741,
+    "mae_sd_over_repeats": 0.02740894732953559
+   },
+   "text_density": {
+    "mae": 1.4146426706865245,
+    "rmse": 1.628469748116874,
+    "r2": 0.06579092960566561,
+    "spearman": 0.2678281198451478,
+    "within1": 0.324074074074074,
+    "mae_sd_over_repeats": 0.03802319411709604
+   },
+   "consistency": {
+    "mae": 1.2691091314080625,
+    "rmse": 1.5776592174032384,
+    "r2": -0.19959695188119464,
+    "spearman": -0.06965374940096025,
+    "within1": 0.4444444444444445,
+    "mae_sd_over_repeats": 0.012018216267754204
+   },
+   "relevance": {
+    "mae": 0.4623892837582951,
+    "rmse": 0.603138635372649,
+    "r2": 0.21800843859357408,
+    "spearman": 0.45775024347055715,
+    "within1": 0.9259259259259259,
+    "mae_sd_over_repeats": 0.008566082032530913
+   },
+   "overall_derived": {
+    "mae": 0.7249590359101568,
+    "rmse": 0.9060096730887484,
+    "r2": 0.07395874529752677,
+    "spearman": 0.2933710783347894,
+    "within1": 0.6851851851851851
+   }
+  },
+  "mean_mae": 0.9920496529228683,
+  "mean_r2": -0.03504704742682082,
+  "seconds": 5.380413293838501,
+  "params_chosen": [
+   "{\"structure\": {\"m__alpha\": 300}}",
+   "{\"clarity\": {\"m__alpha\": 300}}",
+   "{\"visuals\": {\"m__alpha\": 30}}",
+   "{\"text_density\": {\"m__alpha\": 100}}",
+   "{\"consistency\": {\"m__alpha\": 300}}",
+   "{\"relevance\": {\"m__alpha\": 10}}",
+   "{\"structure\": {\"m__alpha\": 3}}",
+   "{\"clarity\": {\"m__alpha\": 100}}",
+   "{\"visuals\": {\"m__alpha\": 10}}",
+   "{\"text_density\": {\"m__alpha\": 100}}",
+   "{\"consistency\": {\"m__alpha\": 300}}",
+   "{\"relevance\": {\"m__alpha\": 10}}",
+   "{\"structure\": {\"m__alpha\": 300}}",
+   "{\"clarity\": {\"m__alpha\": 300}}",
+   "{\"visuals\": {\"m__alpha\": 3}}",
+   "{\"text_density\": {\"m__alpha\": 30}}",
+   "{\"consistency\": {\"m__alpha\": 10}}",
+   "{\"relevance\": {\"m__alpha\": 3}}",
+   "{\"structure\": {\"m__alpha\": 10}}",
+   "{\"clarity\": {\"m__alpha\": 100}}",
+   "{\"visuals\": {\"m__alpha\": 10}}",
+   "{\"text_density\": {\"m__alpha\": 30}}",
+   "{\"consistency\": {\"m__alpha\": 3}}",
+   "{\"relevance\": {\"m__alpha\": 3}}",
+   "{\"structure\": {\"m__alpha\": 3}}",
+   "{\"clarity\": {\"m__alpha\": 300}}",
+   "{\"visuals\": {\"m__alpha\": 3}}",
+   "{\"text_density\": {\"m__alpha\": 100}}",
+   "{\"consistency\": {\"m__alpha\": 300}}",
+   "{\"relevance\": {\"m__alpha\": 30}}",
+   "{\"structure\": {\"m__alpha\": 300}}",
+   "{\"clarity\": {\"m__alpha\": 300}}",
+   "{\"visuals\": {\"m__alpha\": 10}}",
+   "{\"text_density\": {\"m__alpha\": 100}}",
+   "{\"consistency\": {\"m__alpha\": 30}}",
+   "{\"relevance\": {\"m__alpha\": 10}}",
+   "{\"structure\": {\"m__alpha\": 300}}",
+   "{\"clarity\": {\"m__alpha\": 300}}",
+   "{\"visuals\": {\"m__alpha\": 3}}",
+   "{\"text_density\": {\"m__alpha\": 300}}",
+   "{\"consistency\": {\"m__alpha\": 100}}",
+   "{\"relevance\": {\"m__alpha\": 3}}",
+   "{\"structure\": {\"m__alpha\": 3}}",
+   "{\"clarity\": {\"m__alpha\": 300}}",
+   "{\"visuals\": {\"m__alpha\": 30}}",
+   "{\"text_density\": {\"m__alpha\": 300}}",
+   "{\"consistency\": {\"m__alpha\": 300}}",
+   "{\"relevance\": {\"m__alpha\": 30}}",
+   "{\"structure\": {\"m__alpha\": 3}}",
+   "{\"clarity\": {\"m__alpha\": 300}}",
+   "{\"visuals\": {\"m__alpha\": 10}}",
+   "{\"text_density\": {\"m__alpha\": 300}}",
+   "{\"consistency\": {\"m__alpha\": 300}}",
+   "{\"relevance\": {\"m__alpha\": 10}}",
+   "{\"structure\": {\"m__alpha\": 300}}",
+   "{\"clarity\": {\"m__alpha\": 300}}",
+   "{\"visuals\": {\"m__alpha\": 10}}",
+   "{\"text_density\": {\"m__alpha\": 30}}",
+   "{\"consistency\": {\"m__alpha\": 10}}",
+   "{\"relevance\": {\"m__alpha\": 10}}",
+   "{\"structure\": {\"m__alpha\": 3}}",
+   "{\"clarity\": {\"m__alpha\": 300}}",
+   "{\"visuals\": {\"m__alpha\": 300}}",
+   "{\"text_density\": {\"m__alpha\": 300}}",
+   "{\"consistency\": {\"m__alpha\": 30}}",
+   "{\"relevance\": {\"m__alpha\": 10}}",
+   "{\"structure\": {\"m__alpha\": 3}}",
+   "{\"clarity\": {\"m__alpha\": 300}}",
+   "{\"visuals\": {\"m__alpha\": 3}}",
+   "{\"text_density\": {\"m__alpha\": 100}}",
+   "{\"consistency\": {\"m__alpha\": 300}}",
+   "{\"relevance\": {\"m__alpha\": 10}}"
+  ]
+ },
+ "extra_trees_domain": {
+  "per_target": {
+   "structure": {
+    "mae": 0.8203069303310051,
+    "rmse": 1.078483538568766,
+    "r2": -0.38278311886985655,
+    "spearman": -0.227034612580624,
+    "within1": 0.7407407407407408,
+    "mae_sd_over_repeats": 0.014444768821903467
+   },
+   "clarity": {
+    "mae": 0.8899873975022393,
+    "rmse": 1.0989805772150596,
+    "r2": -0.09028282223787672,
+    "spearman": 0.07541107031731627,
+    "within1": 0.6111111111111112,
+    "mae_sd_over_repeats": 0.015693709118426387
+   },
+   "visuals": {
+    "mae": 1.0557516434183098,
+    "rmse": 1.3689537086273316,
+    "r2": 0.29699600512367397,
+    "spearman": 0.4833067963045079,
+    "within1": 0.6018518518518519,
+    "mae_sd_over_repeats": 0.03399570002520017
+   },
+   "text_density": {
+    "mae": 1.4774322273662552,
+    "rmse": 1.671344023617431,
+    "r2": 0.015967826159368797,
+    "spearman": 0.29028887244574236,
+    "within1": 0.3055555555555555,
+    "mae_sd_over_repeats": 0.0483949911744365
+   },
+   "consistency": {
+    "mae": 1.2858929814209634,
+    "rmse": 1.5771560399658913,
+    "r2": -0.19890222731427257,
+    "spearman": -0.10982675837321339,
+    "within1": 0.4351851851851852,
+    "mae_sd_over_repeats": 0.055786309068981625
+   },
+   "relevance": {
+    "mae": 0.48497024357089114,
+    "rmse": 0.6607309645028113,
+    "r2": 0.061661028382393956,
+    "spearman": 0.29197507003083845,
+    "within1": 0.9074074074074074,
+    "mae_sd_over_repeats": 0.012307291368724632
+   },
+   "overall_derived": {
+    "mae": 0.7494352839494701,
+    "rmse": 0.9164850229987179,
+    "r2": 0.05226284432508447,
+    "spearman": 0.28812001149839794,
+    "within1": 0.6666666666666666
+   }
+  },
+  "mean_mae": 1.0023902372682774,
+  "mean_r2": -0.04955721812609485,
+  "seconds": 107.72077512741089,
+  "params_chosen": [
+   "{\"structure\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 3}}",
+   "{\"clarity\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 3}}",
+   "{\"visuals\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 1}}",
+   "{\"text_density\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 3}}",
+   "{\"consistency\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 3}}",
+   "{\"relevance\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 3}}",
+   "{\"structure\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 1}}",
+   "{\"clarity\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 3}}",
+   "{\"visuals\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 1}}",
+   "{\"text_density\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 3}}",
+   "{\"consistency\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 3}}",
+   "{\"relevance\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 1}}",
+   "{\"structure\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 3}}",
+   "{\"clarity\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 3}}",
+   "{\"visuals\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 1}}",
+   "{\"text_density\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 3}}",
+   "{\"consistency\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 3}}",
+   "{\"relevance\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 1}}",
+   "{\"structure\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 3}}",
+   "{\"clarity\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 1}}",
+   "{\"visuals\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 3}}",
+   "{\"text_density\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 3}}",
+   "{\"consistency\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 3}}",
+   "{\"relevance\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 1}}",
+   "{\"structure\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 3}}",
+   "{\"clarity\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 1}}",
+   "{\"visuals\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 1}}",
+   "{\"text_density\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 3}}",
+   "{\"consistency\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 3}}",
+   "{\"relevance\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 1}}",
+   "{\"structure\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 3}}",
+   "{\"clarity\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 1}}",
+   "{\"visuals\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 1}}",
+   "{\"text_density\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 1}}",
+   "{\"consistency\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 1}}",
+   "{\"relevance\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 1}}",
+   "{\"structure\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 3}}",
+   "{\"clarity\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 1}}",
+   "{\"visuals\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 1}}",
+   "{\"text_density\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 3}}",
+   "{\"consistency\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 3}}",
+   "{\"relevance\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 1}}",
+   "{\"structure\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 1}}",
+   "{\"clarity\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 3}}",
+   "{\"visuals\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 1}}",
+   "{\"text_density\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 3}}",
+   "{\"consistency\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 3}}",
+   "{\"relevance\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 1}}",
+   "{\"structure\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 3}}",
+   "{\"clarity\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 3}}",
+   "{\"visuals\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 1}}",
+   "{\"text_density\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 3}}",
+   "{\"consistency\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 3}}",
+   "{\"relevance\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 3}}",
+   "{\"structure\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 3}}",
+   "{\"clarity\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 1}}",
+   "{\"visuals\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 1}}",
+   "{\"text_density\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 1}}",
+   "{\"consistency\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 1}}",
+   "{\"relevance\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 1}}",
+   "{\"structure\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 1}}",
+   "{\"clarity\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 3}}",
+   "{\"visuals\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 1}}",
+   "{\"text_density\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 1}}",
+   "{\"consistency\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 1}}",
+   "{\"relevance\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 1}}",
+   "{\"structure\": {\"m__max_features\": 1.0, \"m__min_samples_leaf\": 3}}",
+   "{\"clarity\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 1}}",
+   "{\"visuals\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 1}}",
+   "{\"text_density\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 3}}",
+   "{\"consistency\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 3}}",
+   "{\"relevance\": {\"m__max_features\": 0.5, \"m__min_samples_leaf\": 3}}"
+  ]
+ }
+}

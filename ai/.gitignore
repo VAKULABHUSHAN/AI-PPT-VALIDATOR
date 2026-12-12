@@ -1,0 +1,10 @@
+datasets/
+*.pptx
+*.ppt
+*.pdf
+cache/
+features/per_file/
+__pycache__/
+*.pyc
+.venv/
+.env
