@@ -1,6 +1,7 @@
 import {
     FileText,
     Trash2,
+    Eye,
     Presentation,
     CalendarDays,
     HardDrive,
@@ -8,10 +9,20 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import '../App.css';
+import EvaluationResults from './EvaluationResults';
 
 function Submissions({ submissions = [], onRemove }) {
     const [statusFilter, setStatusFilter] = useState('All');
     const [assignmentFilter, setAssignmentFilter] = useState('All');
+    const [selectedSubmission, setSelectedSubmission] = useState(null);
+    if (selectedSubmission) {
+        return (
+            <EvaluationResults
+                submission={selectedSubmission}
+                onBack={() => setSelectedSubmission(null)}
+            />
+        );
+    }
 
     const filteredSubmissions = submissions.filter((submission) => {
         const matchesStatus =
@@ -206,14 +217,26 @@ function Submissions({ submissions = [], onRemove }) {
                                         </td>
 
                                         <td>
-                                            <button
-                                                className="submission-delete-button"
-                                                onClick={() => onRemove?.(submission.id)}
-                                                title="Remove submission"
-                                                aria-label={`Remove ${submission.filename}`}
-                                            >
-                                                <Trash2 size={17} />
-                                            </button>
+                                            <div className="submission-actions">
+
+                                                <button
+                                                    className="view-evaluation-button"
+                                                    onClick={() => setSelectedSubmission(submission)}
+                                                    title="View Evaluation"
+                                                >
+                                                    <Eye size={17} />
+                                                </button>
+
+                                                <button
+                                                    className="submission-delete-button"
+                                                    onClick={() => onRemove?.(submission.id)}
+                                                    title="Remove submission"
+                                                    aria-label={`Remove ${submission.filename}`}
+                                                >
+                                                    <Trash2 size={17} />
+                                                </button>
+
+                                            </div>
                                         </td>
 
                                     </tr>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import Assignments from './components/Assignments';
 import Reports from './components/Reports';
 import Settings from './components/Settings';
+import Groups from './components/Groups';
 import Login from './components/Login';
 import StudentPortal from './components/StudentPortal';
 import {
@@ -18,6 +19,8 @@ import {
   CheckCircle2,
   Presentation,
   MoreHorizontal,
+  LogOut,
+  Users,
 } from 'lucide-react';
 
 import Submissions from './components/Submissions';
@@ -194,6 +197,13 @@ function App() {
               <ChartNoAxesCombined size={19} />
               Reports
             </button>
+            <button
+              className={`nav-item ${activePage === 'Groups' ? 'active' : ''}`}
+              onClick={() => setActivePage('Groups')}
+            >
+              <Users size={19} />
+              Groups
+            </button>
           </nav>
         </div>
 
@@ -214,6 +224,13 @@ function App() {
               <p>Administrator</p>
             </div>
           </div>
+          <button
+            className="professor-logout"
+            onClick={() => setCurrentUser(null)}
+          >
+            <LogOut size={18} />
+            <span>Logout</span>
+          </button>
         </div>
 
       </aside>
@@ -304,7 +321,10 @@ function App() {
                 </p>
               </div>
 
-              <button className="primary-button">
+              <button
+                className="primary-button"
+                onClick={() => setActivePage('Assignments')}
+              >
                 <Plus size={18} />
                 Create Assignment
               </button>
@@ -404,7 +424,10 @@ function App() {
                 <p>Track your assignment evaluations.</p>
               </div>
 
-              <button className="secondary-button">
+              <button
+                className="secondary-button"
+                onClick={() => setActivePage('Assignments')}
+              >
                 View all
                 <ArrowUpRight size={16} />
               </button>
@@ -576,6 +599,7 @@ function App() {
         {/* Assignments Page */}
 
         {activePage === 'Assignments' && <Assignments />}
+        {activePage === 'Groups' && <Groups />}
         {/* Placeholder Pages */}
         {/* Reports Page */}
 

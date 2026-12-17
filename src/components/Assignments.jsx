@@ -102,7 +102,16 @@ function Assignments() {
             );
         }
     };
+    const getAssignmentStatus = (deadline) => {
+        if (!deadline) return 'No Deadline';
 
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const dueDate = new Date(`${deadline}T00:00:00`);
+
+        return dueDate < today ? 'Overdue' : 'Active';
+    };
     return (
         <div className="assignments-page">
             <div className="page-header">
@@ -162,7 +171,12 @@ function Assignments() {
                             </div>
 
                             <h3>{assignment.title}</h3>
+
                             <span className="assignment-subject">{assignment.subject}</span>
+
+                            <div className={`assignment-status ${getAssignmentStatus(assignment.deadline).toLowerCase().replace(' ', '-')}`}>
+                                {getAssignmentStatus(assignment.deadline)}
+                            </div>
 
                             <p className="assignment-description">
                                 {assignment.description || 'No description provided.'}

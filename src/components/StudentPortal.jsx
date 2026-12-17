@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { uploadPresentation } from '../api';
 import {
     Users,
     Plus,
@@ -10,6 +11,7 @@ import {
     Upload,
     FileText,
     CheckCircle2,
+    Calendar,
 } from 'lucide-react';
 import '../App.css';
 
@@ -36,6 +38,7 @@ function StudentPortal({ user, onLogout }) {
     const [selectedFile, setSelectedFile] = useState(null);
 
     const [uploadMessage, setUploadMessage] = useState('');
+    const [isUploading, setIsUploading] = useState(false);
 
     const student = {
         email: user.email,
@@ -111,7 +114,44 @@ function StudentPortal({ user, onLogout }) {
         navigator.clipboard.writeText(group.code);
         alert('Group code copied!');
     };
-    const handleUpload = (e) => {
+    const getAssignmentStatus = (deadline) => {
+        if (!deadline) return 'No Deadline';
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const dueDate = new Date(`${deadline}T00:00:00`);
+
+        return dueDate < today ? 'Overdue' : 'Active';
+    };
+    const getSubmissionStatus = (assignment) => {
+        if (!group) return 'Join a Group';
+
+        const submissions = JSON.parse(
+            localStorage.getItem('pptSubmissions') || '[]'
+        );
+
+        const submitted = submissions.some(
+            (submission) =>
+                submission.groupCode === group.code &&
+                submission.assignment === assignment.title
+        );
+
+        return submitted ? 'Submitted' : 'Not Submitted';
+    };
+    const getMySubmissions = () => {
+        if (!group) return [];
+
+        const submissions = JSON.parse(
+            localStorage.getItem('pptSubmissions') || '[]'
+        );
+
+        return submissions
+            .filter((submission) => submission.groupCode === group.code)
+            .sort((a, b) => new Date(b.uploadedAt) - new Date(a.uploadedAt));
+    };
+
+    const handleUpload = async (e) => {
         e.preventDefault();
 
         if (!selectedAssignment) {
@@ -137,6 +177,7 @@ function StudentPortal({ user, onLogout }) {
         const submissions = JSON.parse(
             localStorage.getItem('pptSubmissions') || '[]'
         );
+
         const duplicateSubmission = submissions.some(
             (submission) =>
                 submission.groupCode === group.code &&
@@ -144,36 +185,55 @@ function StudentPortal({ user, onLogout }) {
         );
 
         if (duplicateSubmission) {
-            setUploadMessage(
-                'Your group has already submitted this assignment.'
-            );
+            setUploadMessage('Your group has already submitted this assignment.');
             return;
         }
 
-        const newSubmission = {
-            id: Date.now(),
-            filename: selectedFile.name,
-            size: selectedFile.size,
-            uploadedAt: new Date().toISOString(),
-            totalSlides: null,
-            status: 'Pending',
-            assignment: selectedAssignment,
-            groupName: group.name,
-            groupCode: group.code,
-            members: group.members,
-            uploadedBy: user.email,
-        };
+        try {
+            setIsUploading(true);
+            setUploadMessage('Uploading and processing your presentation...');
 
-        submissions.push(newSubmission);
+            // Send the actual PPTX file to the FastAPI backend
+            const backendResponse = await uploadPresentation(selectedFile);
 
-        localStorage.setItem(
-            'pptSubmissions',
-            JSON.stringify(submissions)
-        );
+            // Save submission details after successful backend upload
+            const newSubmission = {
+                id: backendResponse.presentation_id,
+                presentationId: backendResponse.presentation_id,
+                filename: backendResponse.filename,
+                size: selectedFile.size,
+                uploadedAt: new Date().toISOString(),
+                totalSlides: backendResponse.total_slides,
+                status: 'Pending',
+                assignment: selectedAssignment,
+                groupName: group.name,
+                groupCode: group.code,
+                members: group.members,
+                uploadedBy: user.email,
+            };
 
-        setSelectedFile(null);
-        setSelectedAssignment('');
-        setUploadMessage('Your group presentation has been submitted successfully!');
+            submissions.push(newSubmission);
+
+            localStorage.setItem(
+                'pptSubmissions',
+                JSON.stringify(submissions)
+            );
+
+            setSelectedFile(null);
+            setSelectedAssignment('');
+
+            setUploadMessage(
+                'Your presentation has been uploaded and processed successfully!'
+            );
+
+        } catch (error) {
+            console.error('Upload error:', error);
+            setUploadMessage(
+                error.message || 'Upload failed. Please try again.'
+            );
+        } finally {
+            setIsUploading(false);
+        }
     };
     return (
         <div className="student-portal">
@@ -209,7 +269,77 @@ function StudentPortal({ user, onLogout }) {
                         <p>Manage your project group and presentation submissions.</p>
                     </div>
                 </section>
+                {/* AVAILABLE ASSIGNMENTS */}
 
+                <section className="student-assignments-section">
+
+                    <div className="student-section-heading">
+                        <div>
+                            <span className="student-label">COURSEWORK</span>
+                            <h2>Available Assignments</h2>
+                            <p>View the assignments posted by your professor.</p>
+                        </div>
+
+                        <div className="group-icon">
+                            <FileText size={24} />
+                        </div>
+                    </div>
+
+                    {assignments.length === 0 ? (
+
+                        <div className="student-no-assignments">
+                            <FileText size={30} />
+                            <h3>No assignments available</h3>
+                            <p>Your professor hasn't posted any assignments yet.</p>
+                        </div>
+
+                    ) : (
+
+                        <div className="student-assignments-grid">
+
+                            {assignments.map((assignment) => (
+
+                                <div className="student-assignment-card" key={assignment.id}>
+
+                                    <span className="assignment-subject">
+                                        {assignment.subject}
+                                    </span>
+
+                                    <h3>{assignment.title}</h3>
+                                    <div className={`assignment-status ${getAssignmentStatus(assignment.deadline).toLowerCase().replace(' ', '-')}`}>
+                                        {getAssignmentStatus(assignment.deadline)}
+                                    </div>
+
+                                    <p className="student-assignment-description">
+                                        {assignment.description || 'No description provided.'}
+                                    </p>
+                                    <div className={`submission-status ${getSubmissionStatus(assignment).toLowerCase().replace(' ', '-')}`}>
+                                        {getSubmissionStatus(assignment)}
+                                    </div>
+                                    <div className="student-assignment-details">
+
+                                        <span>
+                                            <Calendar size={15} />
+                                            {assignment.deadline
+                                                ? new Date(`${assignment.deadline}T00:00:00`).toLocaleDateString()
+                                                : 'No deadline'}
+                                        </span>
+
+                                        <span>
+                                            {assignment.maxMarks} Marks
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            ))}
+
+                        </div>
+
+                    )}
+
+                </section>
                 {group ? (
 
                     <section className="student-group-card">
@@ -317,9 +447,13 @@ function StudentPortal({ user, onLogout }) {
                                     </span>
                                 </div>
 
-                                <button type="submit" className="student-submit-button">
+                                <button
+                                    type="submit"
+                                    className="student-submit-button"
+                                    disabled={isUploading}
+                                >
                                     <Upload size={17} />
-                                    Submit Presentation
+                                    {isUploading ? 'Uploading...' : 'Submit Presentation'}
                                 </button>
 
                                 {uploadMessage && (
@@ -331,6 +465,62 @@ function StudentPortal({ user, onLogout }) {
                             </form>
 
                         </div>
+
+                        {/* SUBMISSION HISTORY */}
+                        <div className="student-history-section">
+
+                            <div className="upload-heading">
+                                <div>
+                                    <span className="student-label">YOUR ACTIVITY</span>
+                                    <h2>Submission History</h2>
+                                    <p>Track presentations submitted by your group.</p>
+                                </div>
+
+                                <div className="group-icon">
+                                    <FileText size={24} />
+                                </div>
+                            </div>
+
+                            {getMySubmissions().length === 0 ? (
+                                <div className="student-no-assignments">
+                                    <FileText size={30} />
+                                    <h3>No submissions yet</h3>
+                                    <p>Your group's submitted presentations will appear here.</p>
+                                </div>
+                            ) : (
+                                <div className="student-history-list">
+                                    {getMySubmissions().map((submission) => (
+                                        <div className="student-history-card" key={submission.id}>
+
+                                            <div className="history-file-icon">
+                                                <FileText size={23} />
+                                            </div>
+
+                                            <div className="history-file-info">
+                                                <h3>{submission.filename}</h3>
+                                                <p>Assignment: {submission.assignment}</p>
+                                                <p>
+                                                    Uploaded: {new Date(submission.uploadedAt).toLocaleString()}
+                                                </p>
+                                                <p>
+                                                    Uploaded by: {submission.uploadedBy}
+                                                </p>
+                                                <p>
+                                                    Group members: {submission.members?.map((member) => member.name).join(', ')}
+                                                </p>
+                                            </div>
+
+                                            <span className="history-status">
+                                                {submission.status}
+                                            </span>
+
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+
+                        </div>
+
                     </section>
 
                 ) : (
